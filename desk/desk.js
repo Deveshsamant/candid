@@ -363,7 +363,7 @@ export class DeskPage {
           scoreRing(row.score),
           el("div", { class: "result-who" },
             el("h3", {}, safeLink(row.site, row.name), row.demo ? el("span", { class: "badge level-listed", text: "fictional demo" }) : null),
-            el("p", { text: `${row.summary.requiredLinked} required skills linked, ${row.summary.requiredSelfReported} self-reported, ${row.summary.requiredListedOnly} only listed, ${row.summary.requiredMissing} missing. ${row.years} years of paid work.` }),
+            el("p", { text: `${row.summary.requiredLinked} required skills linked, ${row.summary.requiredSelfReported} self-reported, ${row.summary.requiredListedOnly} only listed, ${row.summary.requiredMissing} missing. ${row.years} ${row.years === 1 ? "year" : "years"} of paid work.` }),
             row.gaps.length ? el("p", { class: "muted", text: `Not found: ${row.gaps.join(", ")}` }) : null)),
         row.flags.length ? el("p", { class: "flag", role: "note" },
           el("strong", { text: "Text aimed at AI screeners found. " }),

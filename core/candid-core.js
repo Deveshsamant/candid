@@ -512,7 +512,7 @@ export function checkFit(resume, jobText, today = new Date()) {
       askedMaxYears: job.maxYears,
       note: job.minYears === null ? "The job names no years of experience."
         : years >= job.minYears ? `Meets the ${job.minYears}+ years asked.`
-          : `Has ${years} years of paid work; the job asks for ${job.minYears}+.`,
+          : `Has ${years} ${years === 1 ? "year" : "years"} of paid work; the job asks for ${job.minYears}+.`,
     },
     gaps: requirements.filter((r) => r.status === "missing").map((r) => `${r.skill} (${r.importance})`),
     method: "Candid core: required skill = 1 point if linked to public work, 0.75 if self-reported in a role or project, 0.35 if only in the skills list; nice-to-have counts half. Years are reported, not scored.",
