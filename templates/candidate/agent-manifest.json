@@ -1,0 +1,70 @@
+{
+  "brand": "Candid résumé agent",
+  "candid": {
+    "version": 1,
+    "resume": "./resume.json",
+    "about": "This site publishes a JSON Resume. Candid desks score it with the open candid-core.js."
+  },
+  "networks": [
+    {
+      "name": "candid_profile",
+      "front_man": "candid_agent",
+      "hocon": "./candid_profile.network.json",
+      "description": "Ask about this person's work, with evidence for every claim, and check their fit for a job.",
+      "tags": ["agentified-website", "resume", "hiring", "candid"],
+      "sample_queries": [
+        "Has this person used Kafka in production? Show me the evidence.",
+        "Which of their projects can I open and check myself?",
+        "Here is our job description. How well do they fit, and what is missing? Data Scientist. Requirements: 2+ years of Python, pandas and scikit-learn, SQL and statistics, deploying ML models. Nice to have: PyTorch, LLMs, AWS.",
+        "Draft an email to them about a Backend Engineer role at Acme.",
+        "What salary do they expect, and how old are they?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other site. Any agent site may call this one; its bridge shares three public reads."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "candid_profile",
+    "front_man": "candid_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#3d348b" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "candid_profile",
+        "front_man": "candid_agent",
+        "aliases": ["candid_profile", "candid_agent"],
+        "url": "candid_profile"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_profile", "find_evidence", "check_fit", "show_fit_on_page", "draft_email_to_candidate"]
+  }
+}

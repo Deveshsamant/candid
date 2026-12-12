@@ -1,0 +1,26 @@
+{
+  "sites": {
+    "devesh": { "type": "candidate", "profile": "profiles/devesh" },
+    "asha": { "type": "candidate", "profile": "profiles/asha" },
+    "ravi": { "type": "candidate", "profile": "profiles/ravi" },
+    "max": { "type": "candidate", "profile": "profiles/max" },
+    "desk": { "type": "desk", "candidates": ["devesh", "asha", "ravi", "max"] },
+    "kit": { "type": "kit" }
+  },
+  "targets": {
+    "local": {
+      "home": "http://localhost:8080/",
+      "origins": {
+        "devesh": "http://localhost:8081",
+        "asha": "http://localhost:8082",
+        "ravi": "http://localhost:8083",
+        "max": "http://localhost:8084",
+        "desk": "http://localhost:8090",
+        "kit": "http://localhost:8091"
+      }
+    },
+    "pages": {
+      "home": "https://deveshsamant.github.io/candid/"
+    }
+  }
+}

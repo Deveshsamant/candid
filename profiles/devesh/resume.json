@@ -1,0 +1,147 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Devesh Samant",
+    "label": "Software engineer and data scientist",
+    "email": "aani64257@gmail.com",
+    "url": "https://deveshsamant.in",
+    "summary": "Software engineer with about a year of production experience at GlobalLogic, building Java and Spring Boot REST services on PostgreSQL with Kafka messaging. Hands-on machine learning work in Python: recommenders with pandas and scikit-learn, LLM fine-tuning with QLoRA in PyTorch, and OCR fine-tuning for Indian licence plates. B.Tech in Computer Science, 2025.",
+    "location": { "city": "Dehradun", "region": "Uttarakhand", "countryCode": "IN" },
+    "profiles": [
+      { "network": "GitHub", "username": "Deveshsamant", "url": "https://github.com/Deveshsamant" },
+      { "network": "LinkedIn", "username": "devesh-samant-b78376258", "url": "https://www.linkedin.com/in/devesh-samant-b78376258" }
+    ]
+  },
+  "work": [
+    {
+      "name": "GlobalLogic (a Hitachi Group company)",
+      "position": "Software Development Engineer",
+      "location": "Dehradun, India",
+      "startDate": "2026-01",
+      "summary": "Builds internal and customer-facing web applications on Java Spring Boot and React.js.",
+      "highlights": [
+        "Own end-to-end delivery of web applications on Java Spring Boot and React.js, from requirement analysis and API design through code review, testing and production deployment.",
+        "Modeled and optimized PostgreSQL schemas for high-read endpoints: composite and partial indexes, removed N+1 fetches in Spring Data JPA, and rewrote correlated subqueries as CTEs.",
+        "Designed event-driven microservices with Apache Kafka for asynchronous service-to-service communication, improving message processing throughput by roughly 30%.",
+        "Built REST APIs in Node.js and TypeScript behind the platform API gateway, with JWT authentication, request validation and standard error handling.",
+        "Worked in two-week Agile/Scrum sprints with SOLID design, peer code review and unit tests in JUnit and Mockito; used GitHub Copilot to raise test coverage."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "LeetSync: LeetCode-to-GitHub sync (Chrome Web Store)",
+      "startDate": "2026-01",
+      "url": "https://github.com/Deveshsamant/LeetSync",
+      "description": "Manifest V3 Chrome extension, published on the Chrome Web Store after Google's review, that pushes every accepted LeetCode submission to GitHub.",
+      "highlights": [
+        "Background sync pipeline in JavaScript (service worker, fetch interception, content-script polling) using the GitHub REST API and LeetCode's GraphQL API.",
+        "Idempotent re-submission updates, multi-device sync through a merged state file in the user's repository, and an auto-generated progress README across 15+ languages.",
+        "100+ commits; the author's own solutions repository is synced by it."
+      ],
+      "keywords": ["JavaScript", "Chrome extension", "Manifest V3", "GitHub REST API", "GraphQL"]
+    },
+    {
+      "name": "Indian licence plate OCR: PaddleOCR PP-OCRv5 vs PP-OCRv4",
+      "startDate": "2026-11",
+      "url": "https://github.com/Deveshsamant/Indian-License-Plate-PPOCR",
+      "description": "Detection and recognition of Indian licence plates, fine-tuning PaddleOCR PP-OCRv5 and comparing it with PP-OCRv4 in Colab notebooks.",
+      "highlights": [
+        "Fine-tuned OCR models for computer vision on Indian licence plates and compared recognition accuracy between two model versions."
+      ],
+      "keywords": ["Computer vision", "OCR", "Fine-tuning", "Python", "Deep learning"]
+    },
+    {
+      "name": "Movie Recommendation System: content-based, collaborative and hybrid",
+      "startDate": "2025-06",
+      "url": "https://github.com/Deveshsamant/Movie-Recommendation-System",
+      "description": "Three recommenders built and compared on the MovieLens dataset, served through a FastAPI backend with a no-build JavaScript frontend.",
+      "highlights": [
+        "Built content-based, collaborative filtering and hybrid recommenders with pandas, NumPy, SciPy and scikit-learn.",
+        "Added an evaluation scoreboard with standard ranking metrics and per-recommendation explanations, documented in a 28-page technical report.",
+        "Started a Java Spring Boot port of the recommender service."
+      ],
+      "keywords": ["Python", "FastAPI", "pandas", "NumPy", "scikit-learn", "Recommender systems", "Model evaluation"]
+    },
+    {
+      "name": "AI Medical Chatbot: LLM fine-tuning pipeline",
+      "startDate": "2025-01",
+      "url": "https://github.com/Deveshsamant/Ai-Medical-Chatbot",
+      "description": "QLoRA fine-tuning pipeline for Llama 2 7B on public medical Q&A datasets, with a local chatbot app.",
+      "highlights": [
+        "Fine-tuned Llama 2 7B with QLoRA (4-bit quantization, paged 8-bit AdamW) using PyTorch, Hugging Face Transformers and PEFT on HealthCareMagic-100k and iCliniq.",
+        "Packaged a local chatbot running a quantized TinyLlama model with a ChromaDB store for retrieval, with documented setup and memory tuning."
+      ],
+      "keywords": ["Python", "PyTorch", "Hugging Face", "LLM fine-tuning", "QLoRA", "ChromaDB", "LLMs"]
+    },
+    {
+      "name": "DocKeep: local-first document manager for Android",
+      "startDate": "2026-06",
+      "url": "https://github.com/Deveshsamant/DocKeep",
+      "description": "Native Android app for fully offline, private document storage.",
+      "highlights": [
+        "Kotlin and Android SDK with MVVM, Room persistence, Glide image capture, sharing through intents and ZIP export."
+      ],
+      "keywords": ["Kotlin", "Android"]
+    },
+    {
+      "name": "Distributed systems exercises in Go",
+      "startDate": "2026-05",
+      "url": "https://github.com/Deveshsamant/Distributed-Systems",
+      "description": "Distributed systems work written in Go.",
+      "keywords": ["Go", "Distributed systems"]
+    },
+    {
+      "name": "Document topic clustering",
+      "startDate": "2026-06",
+      "url": "https://github.com/Deveshsamant/Document-Topic-Clustering",
+      "description": "NLP project that groups documents into topics with clustering.",
+      "keywords": ["NLP", "Python", "Machine learning"]
+    },
+    {
+      "name": "Mobile price range prediction with Random Forest",
+      "startDate": "2024-11",
+      "url": "https://github.com/Deveshsamant/Mobile-range-Prediction-using-Random-Forest",
+      "description": "Machine learning app that predicts a phone's price category from its specifications with a Random Forest model.",
+      "keywords": ["Python", "Machine learning", "scikit-learn"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Graphic Era Hill University, Dehradun",
+      "area": "Computer Science and Engineering",
+      "studyType": "B.Tech",
+      "startDate": "2021",
+      "endDate": "2025",
+      "score": "CGPA 7.50/10"
+    }
+  ],
+  "certificates": [
+    { "name": "The Web Developer Bootcamp", "issuer": "Udemy" },
+    { "name": "Android 14 & Kotlin Development Masterclass", "issuer": "Udemy" },
+    { "name": "Crash Course on Python", "issuer": "Google / Coursera" },
+    { "name": "Practical GitHub Copilot; Pair Programming with AI; Intro to Prompt Engineering", "issuer": "LinkedIn Learning" }
+  ],
+  "skills": [
+    { "name": "Backend", "keywords": ["Java", "Spring Boot", "Hibernate", "REST APIs", "Microservices", "Kafka", "JWT", "Node.js"] },
+    { "name": "Machine learning", "keywords": ["Python", "pandas", "NumPy", "scikit-learn", "PyTorch", "Hugging Face", "LLM fine-tuning", "RAG", "Model evaluation"] },
+    { "name": "Frontend and mobile", "keywords": ["JavaScript", "TypeScript", "React", "HTML/CSS", "Kotlin", "Android"] },
+    { "name": "Data", "keywords": ["PostgreSQL", "MySQL", "SQL", "Query optimization"] },
+    { "name": "Tools", "keywords": ["Docker", "Git", "GitHub Actions", "JUnit", "Mockito", "Maven", "Gradle", "Linux", "Jira"] }
+  ],
+  "languages": [
+    { "language": "English", "fluency": "Professional" },
+    { "language": "Hindi", "fluency": "Native" }
+  ],
+  "meta": {
+    "candid": {
+      "openTo": {
+        "roles": ["Software Development Engineer", "Backend engineer", "Data scientist", "ML engineer"],
+        "workModes": ["On-site", "Hybrid", "Remote"],
+        "locations": ["Bengaluru", "Delhi NCR", "Dehradun", "Remote in India"],
+        "availability": "Can join right away"
+      },
+      "private": ["salary expectations", "phone number", "home address", "date of birth"]
+    }
+  }
+}

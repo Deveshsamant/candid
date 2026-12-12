@@ -1,0 +1,13 @@
+.kit-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.2rem; }
+.kit-grid section { margin: 0; }
+#resume-json { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .85rem; margin-top: .7rem; }
+.tight-top { margin-top: .2rem; }
+.file-button { margin: 0; font-weight: 600; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.kit-name { font-size: 1.2rem; font-weight: 700; margin: .2rem 0; }
+.warnings { padding-left: 1.1rem; color: var(--self); }
+.ok { color: var(--linked); font-weight: 600; }
+.flag { background: var(--missing-bg); color: var(--missing); border-radius: 10px; padding: .55rem .8rem; }
+#kit-job { margin-bottom: 0; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 760px) { .kit-grid { grid-template-columns: 1fr; } }

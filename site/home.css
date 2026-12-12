@@ -1,0 +1,7 @@
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+.tiles .card { margin: 0; }
+.sites li { padding: .3rem 0; border-bottom: 1px solid var(--line); }
+.sites li:last-child { border-bottom: 0; }
+.how ul { padding-left: 1.1rem; }
+.how li { margin: .45rem 0; }
+code { background: var(--primary-soft); padding: .05rem .35rem; border-radius: 6px; }

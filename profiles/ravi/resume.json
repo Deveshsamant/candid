@@ -1,0 +1,32 @@
+{
+  "basics": {
+    "name": "Ravi Menon",
+    "label": "Backend engineer (fictional demo candidate)",
+    "email": "ravi.menon@example.org",
+    "summary": "Fictional demo candidate for Candid. Backend engineer with four years of Java services. Lists many skills; most are not backed by a role or project.",
+    "location": { "city": "Kochi", "region": "Kerala", "countryCode": "IN" }
+  },
+  "work": [
+    {
+      "name": "Acme Payments (fictional)",
+      "position": "Senior Software Engineer",
+      "startDate": "2022-08",
+      "highlights": [
+        "Maintained Java and Spring Boot payment services on PostgreSQL and Redis.",
+        "Moved batch jobs to Kafka consumers and added Kubernetes deployment manifests."
+      ]
+    },
+    {
+      "name": "Globex Software (fictional)",
+      "position": "Software Engineer",
+      "startDate": "2020-07",
+      "endDate": "2022-07",
+      "highlights": [ "Built REST APIs in Java and wrote JUnit tests." ]
+    }
+  ],
+  "education": [ { "institution": "College of Engineering (fictional entry)", "studyType": "B.Tech", "area": "Information Technology", "startDate": "2016", "endDate": "2020" } ],
+  "skills": [
+    { "name": "Everything", "keywords": ["Java", "Spring Boot", "Kafka", "Python", "pandas", "scikit-learn", "PyTorch", "TensorFlow", "LLMs", "Statistics", "Spark", "AWS", "GCP", "Azure", "React", "Go", "Rust", "MLOps", "Computer vision", "NLP"] }
+  ],
+  "meta": { "candid": { "openTo": { "roles": ["Backend engineer"], "workModes": ["Remote"], "availability": "30 days' notice" }, "demo": true } }
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Candid Desk: screen candidates' own résumé sites against a job with open scoring code, and ask each candidate's agent follow-up questions.">
+    <title>Candid Desk · screen with evidence</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="desk.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="desk.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the desk</a>
+    <header class="topbar">
+      <a class="brand" href="#main"><span class="mark" aria-hidden="true">C</span> Candid Desk</a>
+      <nav aria-label="Desk sections">
+        <a href="#job">Job</a>
+        <a href="#candidates">Candidates</a>
+        <a href="#ranking">Ranking</a>
+        <a href="#assistant">Ask the agent</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="desk-title">
+        <h1 id="desk-title">Screen candidates on evidence, not keywords.</h1>
+        <p class="summary">Each candidate publishes their own Candid résumé site. The desk reads every public résumé and scores it with the same open code the candidates' own sites run, so a skill only counts when something stands behind it. Text written to trick AI screeners is flagged and ignored. No AI key is needed to screen.</p>
+        <p class="legend" aria-label="Evidence levels">
+          <span class="badge level-linked">Linked</span> public link you can open
+          <span class="badge level-self-reported">Self-reported</span> in a role or project, no link
+          <span class="badge level-listed">Listed only</span> skills list only
+        </p>
+      </section>
+
+      <div class="desk-grid">
+        <section id="job" class="card" aria-labelledby="job-heading">
+          <h2 id="job-heading">1. The job</h2>
+          <label for="job-sample">Start from a sample</label>
+          <select id="job-sample">
+            <option value="data_scientist">Data Scientist, Lumen Health (fictional)</option>
+            <option value="backend_engineer">Backend Engineer, Kitepay (fictional)</option>
+          </select>
+          <label for="job-text">Job description</label>
+          <textarea id="job-text" rows="14"></textarea>
+        </section>
+
+        <section id="candidates" class="card" aria-labelledby="candidates-heading">
+          <h2 id="candidates-heading">2. Candidates (<span id="candidate-count">0</span>)</h2>
+          <p class="muted">Candid résumé sites on this desk. Three are fictional demo candidates, one of them built to game AI screeners.</p>
+          <ul id="candidate-list" class="candidate-list"></ul>
+          <form id="add-form">
+            <label for="add-url">Add a Candid site</label>
+            <div class="form-row tight">
+              <input id="add-url" type="url" placeholder="https://someone.github.io/candid/" required>
+              <button class="button" type="submit">Add</button>
+            </div>
+            <p id="add-note" class="muted" role="status"></p>
+          </form>
+          <p class="muted">No Candid site yet? <a id="kit-link" href="../kit/">Make one from a JSON Resume</a>.</p>
+        </section>
+      </div>
+
+      <section id="ranking" aria-labelledby="ranking-heading">
+        <div class="ranking-head">
+          <h2 id="ranking-heading">3. Ranking</h2>
+          <button id="screen-button" class="button primary" type="button">Screen candidates</button>
+          <span id="screen-status" class="muted" role="status"></span>
+        </div>
+        <div id="results" class="results" aria-live="polite"></div>
+      </section>
+
+      <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the desk's agent</h2>
+        <p>Ask it to screen, explain a ranking, switch jobs, or put a question to one candidate's own agent, such as how they used a skill. Ranks and scores always come from the code above.</p>
+        <p class="assistant-note">Your messages go to the AI provider you choose in the settings below, on your own key. Before the agent asks a candidate's site anything, you see a card and decide. It can open an email draft for you; you confirm it first, and you send it yourself.</p>
+        <p id="assistant-status" role="status">Connecting the agent… If this message stays, the agent could not load. You can still use the desk directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <p>Candid Desk is open source: <a href="https://github.com/Deveshsamant/candid">code</a>, <a href="agent-manifest.json">manifest</a>, <a href="candid_desk.network.json">network</a> and the scoring code it runs, <a href="candid-core.js">candid-core.js</a>.</p>
+      <noscript><p>Turn on JavaScript to use the desk.</p></noscript>
+    </footer>
+  </body>
+</html>

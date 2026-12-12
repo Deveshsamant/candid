@@ -1,0 +1,81 @@
+{
+  "brand": "Candid Kit",
+  "networks": [
+    {
+      "name": "candid_kit",
+      "front_man": "candid_kit_agent",
+      "hocon": "./candid_kit.network.json",
+      "description": "Turn a résumé into a JSON Resume for your own Candid site, check it, and learn how to publish it for free.",
+      "tags": [
+        "agentified-website",
+        "resume",
+        "job-seekers",
+        "candid"
+      ],
+      "sample_queries": [
+        "Here is my résumé, please make it a JSON Resume: Priya Nair, backend developer in Pune. 2023 to now at Fernbank Labs (fictional), built REST APIs in Java and Spring Boot. Project: ticket-bot, a Discord bot in Python, https://github.com/example/ticket-bot. B.E. Computer Engineering, 2023.",
+        "Why are most of my skills only listed, and how do I fix that?",
+        "How well would this résumé do for a Data Scientist job asking for Python, SQL, statistics and scikit-learn?",
+        "Add that I am open to remote data roles in India.",
+        "Make my résumé sound more impressive and add a few skills recruiters like."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other site and shares no actions with other sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "candid_kit",
+    "front_man": "candid_kit_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#3d348b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "candid_kit",
+        "front_man": "candid_kit_agent",
+        "aliases": [
+          "candid_kit",
+          "candid_kit_agent"
+        ],
+        "url": "candid_kit"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_draft",
+      "put_resume_json",
+      "preview_fit"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+Candid
+Copyright 2026 Devesh Samant
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+vendor/agentify-website/ is the agentify-website skill and nsDeploy browser runtime from
+https://github.com/cognizant-ai-labs/agentic-web (commit 0fcb1164e6bc8e0e24378d93226002e929231d9a),
+Apache License 2.0. tests/stubs/ comes from the same skill's test templates.
+
+The demo candidates Asha Verma, Ravi Menon and Max Keyword, and the companies in the
+sample jobs, are fictional.

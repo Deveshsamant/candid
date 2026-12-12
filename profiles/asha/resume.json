@@ -1,0 +1,43 @@
+{
+  "basics": {
+    "name": "Asha Verma",
+    "label": "Data scientist (fictional demo candidate)",
+    "email": "asha.verma@example.org",
+    "url": "https://example.org/asha",
+    "summary": "Fictional demo candidate for Candid. Data scientist with three years of work on churn and demand models, from SQL feature pipelines to deployed models with monitoring.",
+    "location": { "city": "Pune", "region": "Maharashtra", "countryCode": "IN" },
+    "profiles": [ { "network": "GitHub", "username": "asha-demo", "url": "https://example.org/asha/github" } ]
+  },
+  "work": [
+    {
+      "name": "Northwind Retail (fictional)",
+      "position": "Data Scientist",
+      "startDate": "2023-07",
+      "url": "https://example.org/asha/northwind-churn-case-study",
+      "highlights": [
+        "Built a churn model with XGBoost on 2M customers from SQL and Spark feature pipelines; the retention team used it for monthly campaigns.",
+        "Ran A/B tests on retention offers and reported uplift with confidence intervals to non-technical stakeholders.",
+        "Deployed models with MLflow and Docker on AWS, with drift monitoring dashboards."
+      ]
+    },
+    {
+      "name": "Brightdata Labs (fictional)",
+      "position": "Data Analyst Intern",
+      "startDate": "2022-12",
+      "endDate": "2023-06",
+      "highlights": [ "Wrote SQL and pandas reports and Tableau dashboards for the sales team." ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Open demand forecasting benchmark",
+      "url": "https://example.org/asha/demand-benchmark",
+      "startDate": "2024-03",
+      "description": "Compared gradient boosting and deep learning forecasters on public retail data, with a statistics write-up.",
+      "keywords": ["Python", "pandas", "scikit-learn", "PyTorch", "Statistics", "Model evaluation"]
+    }
+  ],
+  "education": [ { "institution": "Savitribai Phule Pune University (fictional entry)", "studyType": "M.Sc.", "area": "Statistics", "startDate": "2021", "endDate": "2023" } ],
+  "skills": [ { "name": "Data science", "keywords": ["Python", "SQL", "Spark", "XGBoost", "PyTorch", "Statistics", "MLflow", "AWS", "Tableau"] } ],
+  "meta": { "candid": { "openTo": { "roles": ["Data scientist"], "workModes": ["Hybrid"], "locations": ["Pune", "Bengaluru"], "availability": "60 days' notice" }, "demo": true } }
+}

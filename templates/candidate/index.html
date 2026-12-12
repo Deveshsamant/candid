@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A Candid résumé: every claim shows its evidence, and an agent answers recruiters' questions from it.">
+    <title>Candid profile</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the profile</a>
+    <header class="topbar">
+      <a class="brand" href="#main"><span class="mark" aria-hidden="true">C</span> Candid</a>
+      <nav aria-label="Profile sections">
+        <a href="#fit">Check fit</a>
+        <a href="#assistant">Ask the agent</a>
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="name">
+        <p id="demo-flag" class="demo-flag" hidden>Fictional demo candidate: made up to show how Candid works.</p>
+        <h1 id="name">Loading profile…</h1>
+        <p id="headline" class="headline"></p>
+        <p class="meta"><span id="location"></span></p>
+        <ul id="links" class="links"></ul>
+        <p id="summary" class="summary"></p>
+        <div class="hero-actions">
+          <a class="button primary" href="#fit">Check fit for a job</a>
+          <a class="button" href="#assistant">Ask <span data-first-name>their</span>'s agent</a>
+          <button id="contact-button" class="button" type="button">Email <span data-first-name>them</span></button>
+        </div>
+        <dl id="open-to" class="open-to" aria-label="Open to"></dl>
+        <p class="legend" aria-label="Evidence levels">
+          <span class="badge level-linked">Linked</span> public link you can open
+          <span class="badge level-self-reported">Self-reported</span> in a role or project, no link
+          <span class="badge level-listed">Listed only</span> skills list only
+        </p>
+        <p id="evidence-count" class="muted"></p>
+      </section>
+
+      <section id="fit" class="card" aria-labelledby="fit-heading">
+        <h2 id="fit-heading">Check fit for a job</h2>
+        <p>Paste a job description. Candid's open scoring code, the same code every recruiter desk runs, checks each skill the job asks for against this résumé's evidence. No AI key needed.</p>
+        <form id="fit-form">
+          <label for="fit-job">Job description</label>
+          <textarea id="fit-job" rows="7" placeholder="Data Scientist&#10;Requirements:&#10;- 2+ years of Python, pandas, scikit-learn&#10;- SQL and statistics&#10;Nice to have: PyTorch, AWS"></textarea>
+          <div class="form-row"><button class="button primary" type="submit">Check fit</button><span id="fit-note" role="status"></span></div>
+        </form>
+        <div id="fit-result" class="fit-result" hidden aria-live="polite"></div>
+      </section>
+
+      <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the agent</h2>
+        <p>Ask about <span data-first-name>this person</span>'s work in your own words, or paste a job description. The agent answers only from the résumé on this page, and gives the evidence level and link for every claim.</p>
+        <p class="assistant-note">Your messages and this résumé go to the AI provider you choose in the settings below, on your own key. The agent can open an email draft for you; you confirm it first, and you send it yourself.</p>
+        <p id="assistant-status" role="status">Connecting the agent… If this message stays, the agent could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section id="work" aria-labelledby="work-heading">
+        <h2 id="work-heading">Work</h2>
+        <div id="work-list" class="entries"></div>
+      </section>
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <div id="project-list" class="entries"></div>
+      </section>
+      <section id="skills" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Skills, by evidence</h2>
+        <p class="muted">Each skill is placed by its strongest evidence. Select one to jump to where it shows.</p>
+        <div id="skill-list"></div>
+      </section>
+      <section id="education" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education and certificates</h2>
+        <div id="education-list" class="entries"></div>
+      </section>
+    </main>
+    <footer class="footer">
+      <p>This is a <a href="https://github.com/Deveshsamant/candid">Candid</a> résumé site: a <a href="resume.json">JSON Resume</a>, an agent network anyone can read (<a href="agent-manifest.json">manifest</a>, <a href="candid_profile.network.json">network</a>), and open scoring code (<a href="candid-core.js">candid-core.js</a>). Other agent sites can call this one at <code id="network-url">./candid_profile</code>.</p>
+      <noscript><p>Turn on JavaScript to see this profile, or read <a href="resume.json">resume.json</a> directly.</p></noscript>
+    </footer>
+  </body>
+</html>

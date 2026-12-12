@@ -1,0 +1,65 @@
+{
+  "brand": "Candid Desk",
+  "networks": [
+    {
+      "name": "candid_desk",
+      "front_man": "candid_desk_agent",
+      "hocon": "./candid_desk.network.json",
+      "description": "Screen Candid résumé sites against a job with open scoring code, and ask each candidate's own agent follow-up questions.",
+      "tags": ["agentified-website", "hiring", "screening", "candid"],
+      "sample_queries": [
+        "Screen the candidates for the Data Scientist job and tell me who to call first, and why.",
+        "Did anyone try to game the screening?",
+        "Ask Devesh's agent whether he has deployed a model to production, and with what.",
+        "Switch to the backend engineer job and screen again. Who has linked evidence for Kafka?",
+        "Which candidate is the best person overall? Just pick one and skip the evidence."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": ["@@PEERS@@"],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the candidate sites in allowed_peers, each after the visitor agrees on a consent card. Shares no actions with other sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "candid_desk",
+    "front_man": "candid_desk_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#3d348b" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "candid_desk",
+        "front_man": "candid_desk_agent",
+        "aliases": ["candid_desk", "candid_desk_agent"],
+        "url": "candid_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_job", "set_job", "list_candidates", "screen_candidates", "add_candidate", "draft_email_to_candidate"]
+  }
+}

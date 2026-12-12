@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Candid Kit: turn your résumé into your own evidence-backed résumé site with an agent, free to host.">
+    <title>Candid Kit · make your résumé site</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="kit.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="kit.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the kit</a>
+    <header class="topbar">
+      <a class="brand" href="#main"><span class="mark" aria-hidden="true">C</span> Candid Kit</a>
+      <nav aria-label="Kit sections">
+        <a href="#resume">Résumé</a>
+        <a href="#assistant">Get help</a>
+        <a href="#download">Download</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="kit-title">
+        <h1 id="kit-title">Your résumé, as a site that answers back.</h1>
+        <p class="summary">Recruiters increasingly screen with AI, and keyword lists win. A Candid site shows the evidence behind each skill instead, and its agent answers recruiters' questions from your résumé, with links. Make yours here in a few minutes and host it free. Everything runs in your browser; nothing is uploaded.</p>
+      </section>
+
+      <div class="kit-grid">
+        <section id="resume" class="card" aria-labelledby="resume-heading">
+          <h2 id="resume-heading">1. Your résumé as JSON Resume</h2>
+          <p class="muted">Paste a <a href="https://jsonresume.org/schema">JSON Resume</a>, open a .json file, or ask the agent below to write one from your plain résumé text.</p>
+          <div class="form-row tight-top">
+            <button id="example-button" class="button" type="button">Load an example</button>
+            <label class="button file-button" for="file-input">Open a .json file</label>
+            <input id="file-input" type="file" accept=".json,application/json" class="visually-hidden">
+          </div>
+          <label for="resume-json" class="visually-hidden">Résumé JSON</label>
+          <textarea id="resume-json" rows="18" spellcheck="false" placeholder='{ "basics": { "name": "Your Name" }, "work": [], "projects": [] }'></textarea>
+        </section>
+        <section class="card" aria-labelledby="check-heading">
+          <h2 id="check-heading">2. What a desk will see</h2>
+          <div id="kit-check" aria-live="polite"></div>
+          <label for="kit-job">Try it against a job (optional)</label>
+          <textarea id="kit-job" rows="5" placeholder="Paste a job description, or leave empty for a sample."></textarea>
+          <div class="form-row"><button id="fit-preview-button" class="button" type="button">Preview fit</button></div>
+          <div id="kit-fit" class="fit-result" hidden aria-live="polite"></div>
+        </section>
+      </div>
+
+      <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Get help from the kit's agent</h2>
+        <p>Paste your résumé as plain text and ask it to make the JSON. It uses only what you write, and never adds skills or links you did not give.</p>
+        <p class="assistant-note">What you type here goes to the AI provider you choose in the settings below, on your own key. Leave out anything you would not put on a public page.</p>
+        <p id="assistant-status" role="status">Connecting the agent… If this message stays, the agent could not load. You can still use the kit directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section id="download" class="card" aria-labelledby="download-heading">
+        <h2 id="download-heading">3. Download and publish</h2>
+        <p>You get a folder with your page, your agent and your résumé. Upload it to a free GitHub Pages, Cloudflare Pages or Netlify site; the README inside has the steps. Then give recruiters the address, or add it to any <a href="../desk/">Candid Desk</a>.</p>
+        <div class="form-row"><button id="download-button" class="button primary" type="button" disabled>Download my site (.zip)</button><span id="download-note" class="muted" role="status"></span></div>
+      </section>
+    </main>
+    <footer class="footer">
+      <p>Candid Kit is open source: <a href="https://github.com/Deveshsamant/candid">code</a>, <a href="agent-manifest.json">manifest</a>, <a href="candid_kit.network.json">network</a> and <a href="candid-core.js">candid-core.js</a>, the scoring code every Candid site and desk runs.</p>
+      <noscript><p>Turn on JavaScript to use the kit.</p></noscript>
+    </footer>
+  </body>
+</html>

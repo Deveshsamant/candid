@@ -1,0 +1,16 @@
+{
+  "name": "candid",
+  "version": "1.0.0",
+  "description": "Résumés that answer back, with evidence: open agent websites for job seekers and recruiters.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node tools/build.mjs local && node tools/build.mjs pages",
+    "build:local": "node tools/build.mjs local",
+    "build:pages": "node tools/build.mjs pages",
+    "serve": "node tools/serve.mjs",
+    "test": "node tools/build.mjs local && node --test \"tests/*.test.mjs\""
+  }
+}
